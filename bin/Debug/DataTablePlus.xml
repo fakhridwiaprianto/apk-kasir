@@ -1,0 +1,1686 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>DataTablePlus</name>
+    </assembly>
+    <members>
+        <member name="T:DataTablePlus.Configuration.Startup">
+            <summary>
+            Class Startup.
+            </summary>
+        </member>
+        <member name="P:DataTablePlus.Configuration.Startup.DbContext">
+            <summary>
+            Gets the database context.
+            </summary>
+            <value>The database context.</value>
+        </member>
+        <member name="P:DataTablePlus.Configuration.Startup.ConnectionString">
+            <summary>
+            Gets the connection string.
+            </summary>
+            <value>The connection string.</value>
+        </member>
+        <member name="P:DataTablePlus.Configuration.Startup.DbProvider">
+            <summary>
+            Gets the database provider.
+            </summary>
+            <value>The database provider.</value>
+        </member>
+        <member name="M:DataTablePlus.Configuration.Startup.AddDbContext``1(``0)">
+            <summary>
+            Adds the database context.
+            </summary>
+            <typeparam name="T">The type of the T parameter.</typeparam>
+            <param name="dbContext">The database context.</param>
+            <exception cref="T:System.ArgumentNullException">dbContext</exception>
+        </member>
+        <member name="M:DataTablePlus.Configuration.Startup.AddConnectionString(System.String)">
+            <summary>
+            Adds the connection string.
+            </summary>
+            <param name="connectionString">The connection string.</param>
+            <exception cref="T:System.ArgumentException">connectionString</exception>
+        </member>
+        <member name="M:DataTablePlus.Configuration.Startup.AddDbProvider(DataTablePlus.DataAccess.Enums.DbProvider)">
+            <summary>
+            Adds the database provider.
+            </summary>
+            <param name="dbProvider">The database provider.</param>
+            <exception cref="T:System.ArgumentException">dbProvider</exception>
+        </member>
+        <member name="T:DataTablePlus.DataAccess.DataConstants">
+            <summary>
+            Class DataConstants.
+            </summary>
+        </member>
+        <member name="F:DataTablePlus.DataAccess.DataConstants.BatchSize">
+            <summary>
+            The batch size
+            </summary>
+        </member>
+        <member name="T:DataTablePlus.DataAccess.Enums.BulkCopyOptions">
+            <summary>
+            Enum BulkCopyOptions
+            </summary>
+        </member>
+        <member name="F:DataTablePlus.DataAccess.Enums.BulkCopyOptions.Default">
+            <summary>
+            The default
+            </summary>
+        </member>
+        <member name="F:DataTablePlus.DataAccess.Enums.BulkCopyOptions.KeepIdentity">
+            <summary>
+            The keep identity
+            </summary>
+        </member>
+        <member name="F:DataTablePlus.DataAccess.Enums.BulkCopyOptions.CheckConstraints">
+            <summary>
+            The check constraints
+            </summary>
+        </member>
+        <member name="F:DataTablePlus.DataAccess.Enums.BulkCopyOptions.TableLock">
+            <summary>
+            The table lock
+            </summary>
+        </member>
+        <member name="F:DataTablePlus.DataAccess.Enums.BulkCopyOptions.KeepNulls">
+            <summary>
+            The keep nulls
+            </summary>
+        </member>
+        <member name="F:DataTablePlus.DataAccess.Enums.BulkCopyOptions.FireTriggers">
+            <summary>
+            The fire triggers
+            </summary>
+        </member>
+        <member name="F:DataTablePlus.DataAccess.Enums.BulkCopyOptions.UseInternalTransaction">
+            <summary>
+            The use internal transaction
+            </summary>
+        </member>
+        <member name="T:DataTablePlus.DataAccess.Enums.DbProvider">
+            <summary>
+            Enum DbProvider
+            </summary>
+        </member>
+        <member name="F:DataTablePlus.DataAccess.Enums.DbProvider.None">
+            <summary>
+            The none
+            </summary>
+        </member>
+        <member name="F:DataTablePlus.DataAccess.Enums.DbProvider.SQLServer">
+            <summary>
+            The SQL server
+            </summary>
+        </member>
+        <member name="F:DataTablePlus.DataAccess.Enums.DbProvider.MySQL">
+            <summary>
+            The My SQL
+            </summary>
+        </member>
+        <member name="T:DataTablePlus.DataAccess.Services.Contracts.IMetadataService">
+            <summary>
+            Interface IMetadataService
+            Implements the <see cref="T:DataTablePlus.DataAccess.Services.Contracts.IServiceBase" />
+            </summary>
+            <seealso cref="T:DataTablePlus.DataAccess.Services.Contracts.IServiceBase" />
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.Contracts.IMetadataService.GetTableName``1">
+            <summary>
+            Gets the name of the table.
+            </summary>
+            <typeparam name="T">The type of the T parameter.</typeparam>
+            <returns>System.String.</returns>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.Contracts.IMetadataService.GetTableName(System.Type)">
+            <summary>
+            Gets the name of the table.
+            </summary>
+            <param name="type">The type.</param>
+            <returns>System.String.</returns>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.Contracts.IMetadataService.GetMappings``1">
+            <summary>
+            Gets the mappings.
+            </summary>
+            <typeparam name="T">The type of the T parameter.</typeparam>
+            <returns>IDictionary&lt;PropertyInfo, System.String&gt;.</returns>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.Contracts.IMetadataService.GetMappings(System.Type)">
+            <summary>
+            Gets the mappings.
+            </summary>
+            <param name="type">The type.</param>
+            <returns>IDictionary&lt;PropertyInfo, System.String&gt;.</returns>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.Contracts.IMetadataService.GetKeyNames``1">
+            <summary>
+            Gets the key names.
+            </summary>
+            <typeparam name="T">The type of the T parameter.</typeparam>
+            <returns>IList&lt;System.String&gt;.</returns>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.Contracts.IMetadataService.GetKeyNames(System.Type)">
+            <summary>
+            Gets the key names.
+            </summary>
+            <param name="type">The type.</param>
+            <returns>IList&lt;System.String&gt;.</returns>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.Contracts.IMetadataService.GetDbKeyNames``1">
+            <summary>
+            Gets the database key names.
+            </summary>
+            <typeparam name="T">The type of the T parameter.</typeparam>
+            <returns>IList&lt;System.String&gt;.</returns>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.Contracts.IMetadataService.GetDbKeyNames(System.Type)">
+            <summary>
+            Gets the database key names.
+            </summary>
+            <param name="type">The type.</param>
+            <returns>IList&lt;System.String&gt;.</returns>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.Contracts.IMetadataService.GetTableSchema(System.String)">
+            <summary>
+            Gets the table schema.
+            </summary>
+            <param name="tableName">Name of the table.</param>
+            <returns>DataTable.</returns>
+        </member>
+        <member name="T:DataTablePlus.DataAccess.Services.Contracts.IServiceBase">
+            <summary>
+            Interface IServiceBase
+            Implements the <see cref="T:System.IDisposable" />
+            </summary>
+            <seealso cref="T:System.IDisposable" />
+        </member>
+        <member name="P:DataTablePlus.DataAccess.Services.Contracts.IServiceBase.Timeout">
+            <summary>
+            Gets or sets the timeout.
+            </summary>
+            <value>The timeout.</value>
+        </member>
+        <member name="T:DataTablePlus.DataAccess.Services.Contracts.ISqlService">
+            <summary>
+            Interface ISqlService
+            Implements the <see cref="T:DataTablePlus.DataAccess.Services.Contracts.IServiceBase" />
+            </summary>
+            <seealso cref="T:DataTablePlus.DataAccess.Services.Contracts.IServiceBase" />
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.Contracts.ISqlService.BulkInsert(System.Data.DataTable,System.Int32,System.Nullable{DataTablePlus.DataAccess.Enums.BulkCopyOptions},System.Collections.Generic.IList{System.String})">
+            <summary>
+            Executes the bulk insert.
+            </summary>
+            <param name="dataTable">The data table.</param>
+            <param name="batchSize">Size of the batch.</param>
+            <param name="options">The options.</param>
+            <param name="primaryKeyNames">The primary key names.</param>
+            <returns>DataTable.</returns>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.Contracts.ISqlService.BulkInsertAsync(System.Data.DataTable,System.Int32,System.Nullable{DataTablePlus.DataAccess.Enums.BulkCopyOptions},System.Collections.Generic.IList{System.String},System.Threading.CancellationToken)">
+            <summary>
+            Executes the bulk insert asynchronous.
+            </summary>
+            <param name="dataTable">The data table.</param>
+            <param name="batchSize">Size of the batch.</param>
+            <param name="options">The options.</param>
+            <param name="primaryKeyNames">The primary key names.</param>
+            <param name="cancellationToken">The cancellation token.</param>
+            <returns>Task&lt;DataTable&gt;.</returns>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.Contracts.ISqlService.BatchUpdate(System.Data.DataTable,System.String,System.Int32)">
+            <summary>
+            Executes the batch update.
+            </summary>
+            <param name="dataTable">The data table.</param>
+            <param name="commandText">The command text.</param>
+            <param name="batchSize">Size of the batch.</param>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.Contracts.ISqlService.BatchUpdateAsync(System.Data.DataTable,System.String,System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Executes the batch update asynchronous.
+            </summary>
+            <param name="dataTable">The data table.</param>
+            <param name="commandText">The command text.</param>
+            <param name="batchSize">Size of the batch.</param>
+            <param name="cancellationToken">The cancellation token.</param>
+            <returns>Task.</returns>
+        </member>
+        <member name="T:DataTablePlus.DataAccess.Services.MetadataService">
+            <summary>
+            Class MetadataService.
+            Implements the <see cref="T:DataTablePlus.DataAccess.Services.ServiceBase" />
+            Implements the <see cref="T:DataTablePlus.DataAccess.Services.Contracts.IMetadataService" />
+            </summary>
+            <seealso cref="T:DataTablePlus.DataAccess.Services.ServiceBase" />
+            <seealso cref="T:DataTablePlus.DataAccess.Services.Contracts.IMetadataService" />
+        </member>
+        <member name="P:DataTablePlus.DataAccess.Services.MetadataService.Commands">
+            <summary>
+            Gets the commands.
+            </summary>
+            <value>The commands.</value>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.MetadataService.#ctor(DataTablePlus.DataAccess.Enums.DbProvider,System.Data.Entity.DbContext,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:DataTablePlus.DataAccess.Services.MetadataService"/> class.
+            </summary>
+            <param name="dbProvider">The database provider.</param>
+            <param name="dbContext">The database context.</param>
+            <param name="connectionString">The connection string.</param>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.MetadataService.BuildCommands">
+            <summary>
+            Builds the commands.
+            </summary>
+            <returns>IDictionary&lt;System.String, System.String&gt;.</returns>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.MetadataService.Escape(System.String)">
+            <summary>
+            Escapes the specified source.
+            </summary>
+            <param name="source">The source.</param>
+            <returns>System.String.</returns>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.MetadataService.GetTableName``1">
+            <inheritdoc />
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.MetadataService.GetTableName(System.Type)">
+            <inheritdoc />
+            <exception cref="T:System.ArgumentNullException">type</exception>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.MetadataService.GetMappings``1">
+            <inheritdoc />
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.MetadataService.GetMappings(System.Type)">
+            <inheritdoc />
+            <exception cref="T:System.ArgumentNullException">type</exception>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.MetadataService.GetKeyNames``1">
+            <inheritdoc />
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.MetadataService.GetKeyNames(System.Type)">
+            <inheritdoc />
+            <exception cref="T:System.ArgumentNullException">type</exception>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.MetadataService.GetDbKeyNames``1">
+            <inheritdoc />
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.MetadataService.GetDbKeyNames(System.Type)">
+            <inheritdoc />
+            <exception cref="T:System.ArgumentNullException">type</exception>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.MetadataService.GetTableSchema(System.String)">
+            <inheritdoc />
+            <exception cref="T:System.ArgumentException">tableName</exception>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.MetadataService.TryGetCommand(System.String)">
+            <summary>
+            Tries to get a command by key.
+            </summary>
+            <param name="key">The key.</param>
+            <returns>System.String.</returns>
+            <exception cref="T:System.ArgumentException">
+            key
+            or
+            Commands
+            </exception>
+        </member>
+        <member name="F:DataTablePlus.DataAccess.Services.MetadataService._disposed">
+            <summary>
+            The disposed
+            </summary>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.MetadataService.Dispose(System.Boolean)">
+            <inheritdoc />
+        </member>
+        <member name="T:DataTablePlus.DataAccess.Services.MySqlMetadataService">
+            <summary>
+            Class MySqlMetadataService.
+            Implements the <see cref="T:DataTablePlus.DataAccess.Services.MetadataService" />
+            </summary>
+            <seealso cref="T:DataTablePlus.DataAccess.Services.MetadataService" />
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.MySqlMetadataService.#ctor(System.Data.Entity.DbContext,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:DataTablePlus.DataAccess.Services.MySqlMetadataService"/> class.
+            </summary>
+            <param name="dbContext">The database context.</param>
+            <param name="connectionString">The connection string.</param>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.MySqlMetadataService.BuildCommands">
+            <inheritdoc />
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.MySqlMetadataService.Escape(System.String)">
+            <inheritdoc />
+        </member>
+        <member name="F:DataTablePlus.DataAccess.Services.MySqlMetadataService._disposed">
+            <summary>
+            The disposed
+            </summary>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.MySqlMetadataService.Dispose(System.Boolean)">
+            <inheritdoc />
+        </member>
+        <member name="T:DataTablePlus.DataAccess.Services.MySqlService">
+            <summary>
+            Class MySqlService.
+            Implements the <see cref="T:DataTablePlus.DataAccess.Services.SqlService" />
+            </summary>
+            <seealso cref="T:DataTablePlus.DataAccess.Services.SqlService" />
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.MySqlService.#ctor(System.Data.Entity.DbContext,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:DataTablePlus.DataAccess.Services.MySqlService"/> class.
+            </summary>
+            <param name="dbContext">The database context.</param>
+            <param name="connectionString">The connection string.</param>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.MySqlService.BuildCommands">
+            <inheritdoc />
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.MySqlService.CreateBulkCopy(System.Data.DataTable,System.Int32,System.Nullable{DataTablePlus.DataAccess.Enums.BulkCopyOptions},System.Nullable{System.Boolean})">
+            <inheritdoc />
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.MySqlService.CreateDbDataAdapter(System.Data.Common.DbCommand)">
+            <inheritdoc />
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.MySqlService.CreateDbParameter(System.String,System.Object)">
+            <inheritdoc />
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.MySqlService.CreateDbParameter(System.String,System.String)">
+            <inheritdoc />
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.MySqlService.Escape(System.String)">
+            <inheritdoc />
+        </member>
+        <member name="F:DataTablePlus.DataAccess.Services.MySqlService._disposed">
+            <summary>
+            The disposed
+            </summary>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.MySqlService.Dispose(System.Boolean)">
+            <inheritdoc />
+        </member>
+        <member name="T:DataTablePlus.DataAccess.Services.ServiceBase">
+            <summary>
+            Class ServiceBase.
+            Implements the <see cref="T:DataTablePlus.DataAccess.Services.Contracts.IServiceBase" />
+            </summary>
+            <seealso cref="T:DataTablePlus.DataAccess.Services.Contracts.IServiceBase" />
+        </member>
+        <member name="P:DataTablePlus.DataAccess.Services.ServiceBase.DbContext">
+            <summary>
+            Gets the database context.
+            </summary>
+            <value>The database context.</value>
+        </member>
+        <member name="P:DataTablePlus.DataAccess.Services.ServiceBase.DbConnection">
+            <summary>
+            Gets the database connection.
+            </summary>
+            <value>The database connection.</value>
+        </member>
+        <member name="P:DataTablePlus.DataAccess.Services.ServiceBase.DbTransaction">
+            <summary>
+            Gets the database transaction.
+            </summary>
+            <value>The database transaction.</value>
+        </member>
+        <member name="P:DataTablePlus.DataAccess.Services.ServiceBase.Timeout">
+            <inheritdoc />
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.ServiceBase.#ctor(System.Data.Entity.DbContext,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:DataTablePlus.DataAccess.Services.ServiceBase"/> class.
+            </summary>
+            <param name="dbContext">The database context.</param>
+            <param name="connectionString">The connection string.</param>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.ServiceBase.#ctor(DataTablePlus.DataAccess.Enums.DbProvider,System.Data.Entity.DbContext,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:DataTablePlus.DataAccess.Services.ServiceBase"/> class.
+            </summary>
+            <param name="dbProvider">The database provider.</param>
+            <param name="dbContext">The database context.</param>
+            <param name="connectionString">The connection string.</param>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.ServiceBase.OpenConnection">
+            <summary>
+            Opens the connection.
+            </summary>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.ServiceBase.CloseConnection">
+            <summary>
+            Closes the connection.
+            </summary>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.ServiceBase.HasTransaction">
+            <summary>
+            Determines whether this instance has a transaction.
+            </summary>
+            <returns><c>true</c> if this instance has a transaction; otherwise, <c>false</c>.</returns>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.ServiceBase.BeginTransaction(System.Data.IsolationLevel)">
+            <summary>
+            Begins the transaction.
+            </summary>
+            <param name="isolationLevel">The isolation level.</param>
+            <returns>DbTransaction.</returns>
+            <exception cref="T:System.InvalidOperationException">Cannot create more than one transaction.</exception>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.ServiceBase.Commit">
+            <summary>
+            Commits the current transaction.
+            </summary>
+            <exception cref="T:System.InvalidOperationException">Cannot commit a null transaction.</exception>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.ServiceBase.Rollback">
+            <summary>
+            Rollbacks the current transaction.
+            </summary>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.ServiceBase.CreateCommand(System.String,System.Nullable{System.Data.CommandType},System.Data.Common.DbParameter[],System.Nullable{System.Boolean})">
+            <summary>
+            Creates the command.
+            </summary>
+            <param name="commandText">The command text.</param>
+            <param name="commandType">Type of the command.</param>
+            <param name="parameters">The parameters.</param>
+            <param name="useInternalTransaction">If set to <c>true</c> it uses an internal transaction.</param>
+            <returns>DbCommand.</returns>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.ServiceBase.DisposeTransaction">
+            <summary>
+            Disposes the current transaction.
+            </summary>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.ServiceBase.Construct(DataTablePlus.DataAccess.Enums.DbProvider,System.Data.Entity.DbContext,System.String,System.Boolean)">
+            <summary>
+            Constructs this instance.
+            </summary>
+            <param name="dbProvider">The database provider.</param>
+            <param name="dbContext">The database context.</param>
+            <param name="connectionString">The connection string.</param>
+            <param name="validateConnection"><c>true</c> if it should validate the connection; otherwise, <c>false</c>.</param>
+            <exception cref="T:System.ArgumentNullException">Please configure this application through DataTablePlus.Configuration.Startup class.</exception>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.ServiceBase.ValidateConnection(System.Data.IDbConnection)">
+            <summary>
+            Validates the connection.
+            </summary>
+            <param name="dbConnection">The database connection.</param>
+            <exception cref="T:System.Exception">Invalid database connection.</exception>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.ServiceBase.GetConnection(System.String,DataTablePlus.DataAccess.Enums.DbProvider)">
+            <summary>
+            Gets the connection.
+            </summary>
+            <param name="connectionString">The connection string.</param>
+            <param name="dbProvider">The database provider.</param>
+            <returns>DbConnection.</returns>
+        </member>
+        <member name="F:DataTablePlus.DataAccess.Services.ServiceBase._disposed">
+            <summary>
+            The disposed
+            </summary>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.ServiceBase.Dispose(System.Boolean)">
+            <summary>
+            Releases unmanaged and - optionally - managed resources.
+            </summary>
+            <param name="disposing"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.ServiceBase.Dispose">
+            <summary>
+            Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
+            </summary>
+        </member>
+        <member name="T:DataTablePlus.DataAccess.Services.SqlServerMetadataService">
+            <summary>
+            Class SqlServerMetadataService.
+            Implements the <see cref="T:DataTablePlus.DataAccess.Services.MetadataService" />
+            </summary>
+            <seealso cref="T:DataTablePlus.DataAccess.Services.MetadataService" />
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlServerMetadataService.#ctor(System.Data.Entity.DbContext,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:DataTablePlus.DataAccess.Services.SqlServerMetadataService"/> class.
+            </summary>
+            <param name="dbContext">The database context.</param>
+            <param name="connectionString">The connection string.</param>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlServerMetadataService.BuildCommands">
+            <inheritdoc />
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlServerMetadataService.Escape(System.String)">
+            <inheritdoc />
+        </member>
+        <member name="F:DataTablePlus.DataAccess.Services.SqlServerMetadataService._disposed">
+            <summary>
+            The disposed
+            </summary>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlServerMetadataService.Dispose(System.Boolean)">
+            <inheritdoc />
+        </member>
+        <member name="T:DataTablePlus.DataAccess.Services.SqlServerService">
+            <summary>
+            Class SqlServerService.
+            Implements the <see cref="T:DataTablePlus.DataAccess.Services.SqlService" />
+            </summary>
+            <seealso cref="T:DataTablePlus.DataAccess.Services.SqlService" />
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlServerService.#ctor(System.Data.Entity.DbContext,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:DataTablePlus.DataAccess.Services.SqlServerService"/> class.
+            </summary>
+            <param name="dbContext">The database context.</param>
+            <param name="connectionString">The connection string.</param>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlServerService.BuildCommands">
+            <inheritdoc />
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlServerService.CreateBulkCopy(System.Data.DataTable,System.Int32,System.Nullable{DataTablePlus.DataAccess.Enums.BulkCopyOptions},System.Nullable{System.Boolean})">
+            <inheritdoc />
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlServerService.CreateDbDataAdapter(System.Data.Common.DbCommand)">
+            <inheritdoc />
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlServerService.CreateDbParameter(System.String,System.Object)">
+            <inheritdoc />
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlServerService.CreateDbParameter(System.String,System.String)">
+            <inheritdoc />
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlServerService.Escape(System.String)">
+            <inheritdoc />
+        </member>
+        <member name="F:DataTablePlus.DataAccess.Services.SqlServerService._disposed">
+            <summary>
+            The disposed
+            </summary>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlServerService.Dispose(System.Boolean)">
+            <inheritdoc />
+        </member>
+        <member name="T:DataTablePlus.DataAccess.Services.SqlService">
+            <summary>
+            Class SqlService.
+            Implements the <see cref="T:DataTablePlus.DataAccess.Services.ServiceBase" />
+            Implements the <see cref="T:DataTablePlus.DataAccess.Services.Contracts.ISqlService" />
+            </summary>
+            <seealso cref="T:DataTablePlus.DataAccess.Services.ServiceBase" />
+            <seealso cref="T:DataTablePlus.DataAccess.Services.Contracts.ISqlService" />
+        </member>
+        <member name="F:DataTablePlus.DataAccess.Services.SqlService.ParametersRegex">
+            <summary>
+            The parameters regex
+            </summary>
+        </member>
+        <member name="P:DataTablePlus.DataAccess.Services.SqlService.Commands">
+            <summary>
+            Gets the commands.
+            </summary>
+            <value>The commands.</value>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlService.#ctor(DataTablePlus.DataAccess.Enums.DbProvider,System.Data.Entity.DbContext,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:DataTablePlus.DataAccess.Services.SqlService"/> class.
+            </summary>
+            <param name="dbProvider">The database provider.</param>
+            <param name="dbContext">The database context.</param>
+            <param name="connectionString">The connection string.</param>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlService.BuildCommands">
+            <summary>
+            Builds the commands.
+            </summary>
+            <returns>IDictionary&lt;System.String, System.String&gt;.</returns>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlService.CreateBulkCopy(System.Data.DataTable,System.Int32,System.Nullable{DataTablePlus.DataAccess.Enums.BulkCopyOptions},System.Nullable{System.Boolean})">
+            <summary>
+            Creates the bulk copy.
+            </summary>
+            <param name="dataTable">The data table.</param>
+            <param name="batchSize">Size of the batch.</param>
+            <param name="options">The options.</param>
+            <param name="createColumnMappings">If set to <c>true</c> [create column mappings].</param>
+            <returns>dynamic.</returns>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlService.CreateDbDataAdapter(System.Data.Common.DbCommand)">
+            <summary>
+            Creates the database data adapter.
+            </summary>
+            <param name="updateCommand">The update command.</param>
+            <returns>DbDataAdapter.</returns>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlService.CreateDbParameter(System.String,System.Object)">
+            <summary>
+            Creates the database parameter.
+            </summary>
+            <param name="parameterName">Name of the parameter.</param>
+            <param name="parameterValue">The parameter value.</param>
+            <returns>DbParameter.</returns>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlService.CreateDbParameter(System.String,System.String)">
+            <summary>
+            Creates the database parameter.
+            </summary>
+            <param name="parameterName">Name of the parameter.</param>
+            <param name="sourceColumn">The source column.</param>
+            <returns>DbParameter.</returns>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlService.Escape(System.String)">
+            <summary>
+            Escapes the specified source.
+            </summary>
+            <param name="source">The source.</param>
+            <returns>System.String.</returns>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlService.BulkInsert(System.Data.DataTable,System.Int32,System.Nullable{DataTablePlus.DataAccess.Enums.BulkCopyOptions},System.Collections.Generic.IList{System.String})">
+            <inheritdoc />
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlService.BulkInsertAsync(System.Data.DataTable,System.Int32,System.Nullable{DataTablePlus.DataAccess.Enums.BulkCopyOptions},System.Collections.Generic.IList{System.String},System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlService.BatchUpdate(System.Data.DataTable,System.String,System.Int32)">
+            <inheritdoc />
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlService.BatchUpdateAsync(System.Data.DataTable,System.String,System.Int32,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlService.BulkInsertInternal(System.Data.DataTable,System.Int32,System.Nullable{DataTablePlus.DataAccess.Enums.BulkCopyOptions},System.Collections.Generic.IList{System.String})">
+            <summary>
+            Executes the bulk insert internally.
+            </summary>
+            <param name="dataTable">The data table.</param>
+            <param name="batchSize">Size of the batch.</param>
+            <param name="options">The options.</param>
+            <param name="primaryKeyNames">The primary key names.</param>
+            <returns>DataTable.</returns>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlService.BatchUpdateInternal(System.Data.DataTable,System.String,System.Int32)">
+            <summary>
+            Executes the batch update internally.
+            </summary>
+            <param name="dataTable">The data table.</param>
+            <param name="commandText">The command text.</param>
+            <param name="batchSize">Size of the batch.</param>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlService.ValidateBulkInsertParameters(System.Data.DataTable)">
+            <summary>
+            Validates the bulk insert parameters.
+            </summary>
+            <param name="dataTable">The data table.</param>
+            <exception cref="T:System.ArgumentException">TableName</exception>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlService.ValidateBatchUpdateParameters(System.Data.DataTable,System.String)">
+            <summary>
+            Validates the batch update parameters.
+            </summary>
+            <param name="dataTable">The data table.</param>
+            <param name="commandText">The command text.</param>
+            <exception cref="T:System.ArgumentException">commandText</exception>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlService.DropIndex(System.String)">
+            <summary>
+            Drops the index.
+            </summary>
+            <param name="tableName">Name of the table.</param>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlService.CreateIndex(System.String,System.String)">
+            <summary>
+            Creates the index.
+            </summary>
+            <param name="tableName">Name of the table.</param>
+            <param name="trackerColumnName">Name of the tracker column.</param>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlService.CreateTrackerColumn(System.Data.DataTable)">
+            <summary>
+            Creates the tracker column.
+            </summary>
+            <param name="dataTable">The data table.</param>
+            <returns>System.String.</returns>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlService.CreateDbTrackerColumn(System.String,System.String)">
+            <summary>
+            Creates the database tracker column.
+            </summary>
+            <param name="tableName">Name of the table.</param>
+            <param name="trackerColumnName">Name of the tracker column.</param>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlService.SetReadOnlyFalse(System.Data.DataTable,System.Collections.Generic.IList{System.String})">
+            <summary>
+            Sets the read only false.
+            </summary>
+            <param name="dataTable">The data table.</param>
+            <param name="primaryKeyNames">The primary key names.</param>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlService.RetrievePrimaryKeyValues(System.Data.DataTable,System.String,System.Collections.Generic.IList{System.String})">
+            <summary>
+            Retrieves the primary key values.
+            </summary>
+            <param name="dataTable">The data table.</param>
+            <param name="trackerColumnName">Name of the tracker column.</param>
+            <param name="primaryKeyNames">The primary key names.</param>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlService.BuildInsertParameters(System.Data.DataTable,System.String)">
+            <summary>
+            Builds the insert parameters.
+            </summary>
+            <param name="dataTable">The data table.</param>
+            <param name="trackerColumnName">Name of the tracker column.</param>
+            <returns>DbParameter[].</returns>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlService.DropDbTrackerColumn(System.String,System.String)">
+            <summary>
+            Drops the database tracker column.
+            </summary>
+            <param name="tableName">Name of the table.</param>
+            <param name="trackerColumnName">Name of the tracker column.</param>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlService.RemoveTrackerColumn(System.Data.DataTable,System.String)">
+            <summary>
+            Removes the tracker column.
+            </summary>
+            <param name="dataTable">The data table.</param>
+            <param name="trackerColumnName">Name of the tracker column.</param>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlService.BuildUpdateParameters(System.String)">
+            <summary>
+            Builds the update parameters.
+            </summary>
+            <param name="commandText">The command text.</param>
+            <returns>DbParameter[].</returns>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlService.SetState(System.Data.DataTable,System.Data.DataRowState)">
+            <summary>
+            Sets the state.
+            </summary>
+            <param name="dataTable">The data table.</param>
+            <param name="dataRowState">State of the data row.</param>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlService.SetStateInternal(System.Data.DataRow,System.Data.DataRowState)">
+            <summary>
+            Sets the state internally.
+            </summary>
+            <param name="dataRow">The data row.</param>
+            <param name="dataRowState">State of the data row.</param>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlService.TryGetCommand(System.String)">
+            <summary>
+            Tries to get a command by key.
+            </summary>
+            <param name="key">The key.</param>
+            <returns>System.String.</returns>
+            <exception cref="T:System.ArgumentException">
+            key
+            or
+            Commands
+            </exception>
+        </member>
+        <member name="F:DataTablePlus.DataAccess.Services.SqlService._disposed">
+            <summary>
+            The disposed
+            </summary>
+        </member>
+        <member name="M:DataTablePlus.DataAccess.Services.SqlService.Dispose(System.Boolean)">
+            <inheritdoc />
+        </member>
+        <member name="T:DataTablePlus.Extensions.DataTableExtensions">
+            <summary>
+            Class DataTableExtensions.
+            </summary>
+        </member>
+        <member name="M:DataTablePlus.Extensions.DataTableExtensions.ValidateParameters(System.Data.DataTable)">
+            <summary>
+            Validates the parameters.
+            </summary>
+            <param name="dataTable">The data table.</param>
+            <exception cref="T:System.ArgumentNullException">dataTable</exception>
+            <exception cref="T:System.ArgumentException">
+            Columns
+            or
+            Rows
+            </exception>
+        </member>
+        <member name="M:DataTablePlus.Extensions.DataTableExtensions.ToList``1(System.Data.DataTable)">
+            <summary>
+            Converts to list.
+            </summary>
+            <typeparam name="T">The type of the T parameter.</typeparam>
+            <param name="dataTable">The data table.</param>
+            <returns>IList&lt;T&gt;.</returns>
+        </member>
+        <member name="M:DataTablePlus.Extensions.DataTableExtensions.ToArray``1(System.Data.DataTable)">
+            <summary>
+            Converts to array.
+            </summary>
+            <typeparam name="T">The type of the T parameter.</typeparam>
+            <param name="dataTable">The data table.</param>
+            <returns>T[].</returns>
+        </member>
+        <member name="M:DataTablePlus.Extensions.DataTableExtensions.Transform``1(System.Data.DataTable)">
+            <summary>
+            Transforms the specified data table.
+            </summary>
+            <typeparam name="T">The type of the T parameter.</typeparam>
+            <param name="dataTable">The data table.</param>
+            <returns>IEnumerable&lt;T&gt;.</returns>
+        </member>
+        <member name="M:DataTablePlus.Extensions.DataTableExtensions.TransformInternal``1(System.Data.DataTable)">
+            <summary>
+            Transforms the specified data table.
+            </summary>
+            <typeparam name="T">The type of the T parameter.</typeparam>
+            <param name="dataTable">The data table.</param>
+            <returns>IEnumerable&lt;T&gt;.</returns>
+        </member>
+        <member name="T:DataTablePlus.Extensions.DbContextExtensions">
+            <summary>
+            Class DbContextExtensions.
+            </summary>
+        </member>
+        <member name="M:DataTablePlus.Extensions.DbContextExtensions.GetTableName(System.Data.Entity.DbContext,System.Type)">
+            <summary>
+            Gets the name of the table.
+            </summary>
+            <param name="dbContext">The database context.</param>
+            <param name="entityType">Type of the entity.</param>
+            <returns>System.String.</returns>
+            <exception cref="T:System.ArgumentNullException">
+            dbContext
+            or
+            entityType
+            or
+            entityTypeObject
+            </exception>
+        </member>
+        <member name="M:DataTablePlus.Extensions.DbContextExtensions.GetMappings(System.Data.Entity.DbContext,System.Type)">
+            <summary>
+            Gets the mappings.
+            </summary>
+            <param name="dbContext">The database context.</param>
+            <param name="entityType">Type of the entity.</param>
+            <returns>IDictionary&lt;PropertyInfo, System.String&gt;.</returns>
+            <exception cref="T:System.ArgumentNullException">
+            dbContext
+            or
+            entityType
+            or
+            entityTypeObject
+            </exception>
+        </member>
+        <member name="M:DataTablePlus.Extensions.DbContextExtensions.GetKeyNames(System.Data.Entity.DbContext,System.Type)">
+            <summary>
+            Gets the key names.
+            </summary>
+            <param name="dbContext">The database context.</param>
+            <param name="entityType">Type of the entity.</param>
+            <returns>IList&lt;System.String&gt;.</returns>
+            <exception cref="T:System.ArgumentNullException">
+            dbContext
+            or
+            entityType
+            or
+            entityTypeObject
+            </exception>
+        </member>
+        <member name="M:DataTablePlus.Extensions.DbContextExtensions.GetDbKeyNames(System.Data.Entity.DbContext,System.Type)">
+            <summary>
+            Gets the database key names.
+            </summary>
+            <param name="dbContext">The database context.</param>
+            <param name="entityType">Type of the entity.</param>
+            <returns>IList&lt;System.String&gt;.</returns>
+            <exception cref="T:System.ArgumentNullException">
+            dbContext
+            or
+            entityType
+            or
+            entityTypeObject
+            </exception>
+        </member>
+        <member name="M:DataTablePlus.Extensions.DbContextExtensions.BulkInsert``1(System.Data.Entity.DbContext,System.Collections.Generic.IList{``0},System.Nullable{DataTablePlus.DataAccess.Enums.DbProvider},System.Int32,System.Nullable{DataTablePlus.DataAccess.Enums.BulkCopyOptions},System.Nullable{System.Boolean})">
+            <summary>
+            Executes the bulk insert.
+            </summary>
+            <typeparam name="T">The type of the T parameter.</typeparam>
+            <param name="dbContext">The database context.</param>
+            <param name="entities">The entities.</param>
+            <param name="dbProvider">The database provider.</param>
+            <param name="batchSize">Size of the batch.</param>
+            <param name="options">The options.</param>
+            <param name="retrievePrimaryKeyValues">If set to <c>true</c>, it retrieves the primary key values.</param>
+            <returns>IList&lt;T&gt;.</returns>
+        </member>
+        <member name="M:DataTablePlus.Extensions.DbContextExtensions.BulkInsertAsync``1(System.Data.Entity.DbContext,System.Collections.Generic.IList{``0},System.Nullable{DataTablePlus.DataAccess.Enums.DbProvider},System.Int32,System.Nullable{DataTablePlus.DataAccess.Enums.BulkCopyOptions},System.Nullable{System.Boolean},System.Threading.CancellationToken)">
+            <summary>
+            Executes the bulk insert asynchronous.
+            </summary>
+            <typeparam name="T">The type of the T parameter.</typeparam>
+            <param name="dbContext">The database context.</param>
+            <param name="entities">The entities.</param>
+            <param name="dbProvider">The database provider.</param>
+            <param name="batchSize">Size of the batch.</param>
+            <param name="options">The options.</param>
+            <param name="retrievePrimaryKeyValues">If set to <c>true</c>, it retrieves the primary key values.</param>
+            <param name="cancellationToken">The cancellation token.</param>
+            <returns>Task&lt;IList&lt;T&gt;&gt;.</returns>
+        </member>
+        <member name="M:DataTablePlus.Extensions.DbContextExtensions.BatchUpdate``1(System.Data.Entity.DbContext,System.Collections.Generic.IList{``0},System.String,System.Nullable{DataTablePlus.DataAccess.Enums.DbProvider},System.Int32)">
+            <summary>
+            Executes the batch update.
+            </summary>
+            <typeparam name="T">The type of the T parameter.</typeparam>
+            <param name="dbContext">The database context.</param>
+            <param name="entities">The entities.</param>
+            <param name="commandText">The command text.</param>
+            <param name="dbProvider">The database provider.</param>
+            <param name="batchSize">Size of the batch.</param>
+        </member>
+        <member name="M:DataTablePlus.Extensions.DbContextExtensions.BatchUpdateAsync``1(System.Data.Entity.DbContext,System.Collections.Generic.IList{``0},System.String,System.Nullable{DataTablePlus.DataAccess.Enums.DbProvider},System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Executes the batch update asynchronous.
+            </summary>
+            <typeparam name="T">The type of the T parameter.</typeparam>
+            <param name="dbContext">The database context.</param>
+            <param name="entities">The entities.</param>
+            <param name="commandText">The command text.</param>
+            <param name="batchSize">Size of the batch.</param>
+            <param name="dbProvider">The database provider.</param>
+            <param name="cancellationToken">The cancellation token.</param>
+            <returns>Task.</returns>
+        </member>
+        <member name="M:DataTablePlus.Extensions.DbContextExtensions.BulkInsertInternal``1(System.Data.Entity.DbContext,System.Collections.Generic.IList{``0},System.Nullable{DataTablePlus.DataAccess.Enums.DbProvider},System.Int32,System.Nullable{DataTablePlus.DataAccess.Enums.BulkCopyOptions},System.Nullable{System.Boolean})">
+            <summary>
+            Executes the bulk insert internally.
+            </summary>
+            <typeparam name="T">The type of the T parameter.</typeparam>
+            <param name="dbContext">The database context.</param>
+            <param name="entities">The entities.</param>
+            <param name="dbProvider">The database provider.</param>
+            <param name="batchSize">Size of the batch.</param>
+            <param name="options">The options.</param>
+            <param name="retrievePrimaryKeyValues">If set to <c>true</c>, it retrieves the primary key values.</param>
+            <returns>IList&lt;T&gt;.</returns>
+            <exception cref="T:System.ArgumentNullException">
+            dbContext
+            or
+            entities
+            </exception>
+        </member>
+        <member name="M:DataTablePlus.Extensions.DbContextExtensions.BatchUpdateInternal``1(System.Data.Entity.DbContext,System.Collections.Generic.IList{``0},System.String,System.Nullable{DataTablePlus.DataAccess.Enums.DbProvider},System.Int32)">
+            <summary>
+            Executes the batch update internally.
+            </summary>
+            <typeparam name="T">The type of the T parameter.</typeparam>
+            <param name="dbContext">The database context.</param>
+            <param name="entities">The entities.</param>
+            <param name="commandText">The command text.</param>
+            <param name="dbProvider">The database provider.</param>
+            <param name="batchSize">Size of the batch.</param>
+            <exception cref="T:System.ArgumentNullException">dbContext</exception>
+            <exception cref="T:System.ArgumentException">
+            entities
+            or
+            commandText
+            </exception>
+        </member>
+        <member name="M:DataTablePlus.Extensions.DbContextExtensions.GetObjectContext(System.Data.Entity.DbContext)">
+            <summary>
+            Gets the object context.
+            </summary>
+            <param name="dbContext">The database context.</param>
+            <returns>ObjectContext.</returns>
+            <exception cref="T:System.ArgumentNullException">
+            objectContextAdapter
+            or
+            objectContext
+            </exception>
+        </member>
+        <member name="T:DataTablePlus.Extensions.EnumerableExtensions">
+            <summary>
+            Class EnumerableExtensions.
+            </summary>
+        </member>
+        <member name="M:DataTablePlus.Extensions.EnumerableExtensions.AsStronglyTypedDataTable``1(System.Collections.Generic.IEnumerable{``0},System.Nullable{DataTablePlus.DataAccess.Enums.DbProvider},System.Data.Entity.DbContext)">
+            <summary>
+            Converts the objects to a strongly typed data table.
+            </summary>
+            <typeparam name="T">The type of the T parameter.</typeparam>
+            <param name="objects">The objects.</param>
+            <param name="dbProvider">The database provider.</param>
+            <param name="dbContext">The database context.</param>
+            <returns>DataTable.</returns>
+        </member>
+        <member name="M:DataTablePlus.Extensions.EnumerableExtensions.AsStronglyTypedDataTable``1(System.Collections.Generic.IEnumerable{``0},System.Type,System.Nullable{DataTablePlus.DataAccess.Enums.DbProvider},System.Data.Entity.DbContext)">
+            <summary>
+            Converts the objects to a strongly typed data table.
+            </summary>
+            <typeparam name="T">The type of the T parameter.</typeparam>
+            <param name="objects">The objects.</param>
+            <param name="derivedObjectType">Type of the derived object.</param>
+            <param name="dbProvider">The database provider.</param>
+            <param name="dbContext">The database context.</param>
+            <returns>DataTable.</returns>
+            <exception cref="T:System.ArgumentNullException">
+            objects
+            or
+            derivedObjectType
+            or
+            dbContext
+            </exception>
+            <exception cref="T:System.ArgumentException">Columns</exception>
+        </member>
+        <member name="M:DataTablePlus.Extensions.EnumerableExtensions.AsStronglyTypedDataTable``1(System.Collections.Generic.IEnumerable{``0},System.Nullable{DataTablePlus.DataAccess.Enums.DbProvider},System.Nullable{System.Boolean})">
+            <summary>
+            Converts the objects to a strongly typed data table.
+            </summary>
+            <typeparam name="T">The type of the T parameter.</typeparam>
+            <param name="objects">The objects.</param>
+            <param name="dbProvider">The database provider.</param>
+            <param name="useDbContextMappings">If set to <c>true</c> it uses the database context mappings.</param>
+            <returns>DataTable.</returns>
+        </member>
+        <member name="M:DataTablePlus.Extensions.EnumerableExtensions.AsStronglyTypedDataTable``1(System.Collections.Generic.IEnumerable{``0},System.Type,System.Nullable{DataTablePlus.DataAccess.Enums.DbProvider},System.Nullable{System.Boolean})">
+            <summary>
+            Converts the objects to a strongly typed data table.
+            </summary>
+            <typeparam name="T">The type of the T parameter.</typeparam>
+            <param name="objects">The objects.</param>
+            <param name="derivedObjectType">Type of the derived object.</param>
+            <param name="dbProvider">The database provider.</param>
+            <param name="useDbContextMappings">If set to <c>true</c> it uses the database context mappings.</param>
+            <returns>DataTable.</returns>
+            <exception cref="T:System.ArgumentNullException">
+            objects
+            or
+            derivedObjectType
+            </exception>
+            <exception cref="T:System.ArgumentException">Columns</exception>
+        </member>
+        <member name="M:DataTablePlus.Extensions.EnumerableExtensions.AsStronglyTypedDataTable(System.Collections.Generic.IEnumerable{System.Object[]},DataTablePlus.Mappings.ITableMapping)">
+            <summary>
+            Converts the objects to a strongly typed data table.
+            </summary>
+            <param name="objects">The objects.</param>
+            <param name="tableMapping">The table mapping.</param>
+            <returns>DataTable.</returns>
+            <exception cref="T:System.ArgumentNullException">
+            objects
+            or
+            tableMapping
+            </exception>
+            <exception cref="T:System.ArgumentException">
+            Objects have different lengths.
+            or
+            Columns
+            </exception>
+        </member>
+        <member name="M:DataTablePlus.Extensions.EnumerableExtensions.GetTypeFromEnumerable``1(System.Collections.Generic.IEnumerable{``0})">
+            <summary>
+            Gets the type from enumerable.
+            </summary>
+            <typeparam name="T">The type of the T parameter.</typeparam>
+            <param name="enumerable">The enumerable.</param>
+            <returns>Type.</returns>
+        </member>
+        <member name="M:DataTablePlus.Extensions.EnumerableExtensions.GetTableSchemaFromDatabase(System.Type,System.Collections.Generic.IDictionary{System.Reflection.PropertyInfo,System.String}@,System.Nullable{DataTablePlus.DataAccess.Enums.DbProvider},System.Data.Entity.DbContext)">
+            <summary>
+            Gets the table schema from database.
+            </summary>
+            <param name="derivedObjectType">Type of the derived object.</param>
+            <param name="mappings">The mappings.</param>
+            <param name="dbProvider">The database provider.</param>
+            <param name="dbContext">The database context.</param>
+            <returns>DataTable.</returns>
+            <exception cref="T:System.ArgumentNullException">
+            tableName
+            or
+            mappings
+            or
+            dataTable
+            </exception>
+        </member>
+        <member name="M:DataTablePlus.Extensions.EnumerableExtensions.GetTableSchemaFromEntityStructure(System.Type,System.Collections.Generic.IDictionary{System.Reflection.PropertyInfo,System.String}@)">
+            <summary>
+            Gets the table schema from entity structure.
+            </summary>
+            <param name="derivedObjectType">Type of the derived object.</param>
+            <param name="mappings">The mappings.</param>
+            <returns>DataTable.</returns>
+        </member>
+        <member name="M:DataTablePlus.Extensions.EnumerableExtensions.GetTableSchemaFromTableMapping(DataTablePlus.Mappings.ITableMapping)">
+            <summary>
+            Gets the table schema from table mapping.
+            </summary>
+            <param name="tableMapping">The table mapping.</param>
+            <returns>DataTable.</returns>
+        </member>
+        <member name="M:DataTablePlus.Extensions.EnumerableExtensions.Populate``1(System.Data.DataTable,System.Collections.Generic.IEnumerable{``0},System.Collections.Generic.IDictionary{System.Reflection.PropertyInfo,System.String},System.Boolean)">
+            <summary>
+            Populates the specified data table.
+            </summary>
+            <typeparam name="T">The type of the T parameter.</typeparam>
+            <param name="dataTable">The data table.</param>
+            <param name="objects">The objects.</param>
+            <param name="mappings">The mappings.</param>
+            <param name="enforceConstraints">If set to <c>true</c>, it enforces constraints.</param>
+        </member>
+        <member name="M:DataTablePlus.Extensions.EnumerableExtensions.Populate(System.Data.DataTable,System.Collections.Generic.IEnumerable{System.Object[]},DataTablePlus.Mappings.ITableMapping,System.Boolean)">
+            <summary>
+            Populates the specified data table.
+            </summary>
+            <param name="dataTable">The data table.</param>
+            <param name="objects">The objects.</param>
+            <param name="tableMapping">The table mapping.</param>
+            <param name="enforceConstraints">If set to <c>true</c>, it enforces constraints.</param>
+        </member>
+        <member name="T:DataTablePlus.Extensions.TypeExtensions">
+            <summary>
+            Class TypeExtensions.
+            </summary>
+        </member>
+        <member name="F:DataTablePlus.Extensions.TypeExtensions._defaultValueTypes">
+            <summary>
+            The default value types
+            </summary>
+        </member>
+        <member name="M:DataTablePlus.Extensions.TypeExtensions.GetPropertiesFromBindingFlags(System.Type,System.Reflection.BindingFlags)">
+            <summary>
+            Gets the properties from binding flags.
+            </summary>
+            <param name="type">The type.</param>
+            <param name="bindingFlags">The binding flags.</param>
+            <returns>PropertyInfo[].</returns>
+        </member>
+        <member name="M:DataTablePlus.Extensions.TypeExtensions.GetDefaultValue(System.Type)">
+            <summary>
+            Gets the default value.
+            </summary>
+            <param name="type">The type.</param>
+            <returns>System.Object.</returns>
+        </member>
+        <member name="T:DataTablePlus.Factories.DbParameterFactory">
+            <summary>
+            Class DbParameterFactory.
+            </summary>
+        </member>
+        <member name="F:DataTablePlus.Factories.DbParameterFactory.Factory">
+            <summary>
+            The factory
+            </summary>
+        </member>
+        <member name="P:DataTablePlus.Factories.DbParameterFactory.Instance">
+            <summary>
+            Gets the instance.
+            </summary>
+            <value>The instance.</value>
+        </member>
+        <member name="M:DataTablePlus.Factories.DbParameterFactory.#ctor">
+            <summary>
+            Prevents a default instance of the <see cref="T:DataTablePlus.Factories.DbParameterFactory"/> class from being created.
+            </summary>
+        </member>
+        <member name="M:DataTablePlus.Factories.DbParameterFactory.CreateDbParameter``1(System.String,System.Object,System.Data.ParameterDirection)">
+            <summary>
+            Creates the database parameter.
+            </summary>
+            <typeparam name="TParameter">The type of the T parameter.</typeparam>
+            <param name="parameterName">Name of the parameter.</param>
+            <param name="parameterValue">The parameter value.</param>
+            <param name="direction">The direction.</param>
+            <returns>DbParameter.</returns>
+            <exception cref="T:System.ArgumentException">parameterName</exception>
+        </member>
+        <member name="M:DataTablePlus.Factories.DbParameterFactory.CreateDbParameter``1(System.String,System.String,System.Data.ParameterDirection)">
+            <summary>
+            Creates the database parameter.
+            </summary>
+            <typeparam name="TParameter">The type of the T parameter.</typeparam>
+            <param name="parameterName">Name of the parameter.</param>
+            <param name="sourceColumn">The source column.</param>
+            <param name="direction">The direction.</param>
+            <returns>DbParameter.</returns>
+            <exception cref="T:System.ArgumentException">parameterName</exception>
+        </member>
+        <member name="T:DataTablePlus.Factories.MetadataServiceFactory">
+            <summary>
+            Class MetadataServiceFactory.
+            </summary>
+        </member>
+        <member name="F:DataTablePlus.Factories.MetadataServiceFactory.Factory">
+            <summary>
+            The factory
+            </summary>
+        </member>
+        <member name="P:DataTablePlus.Factories.MetadataServiceFactory.Instance">
+            <summary>
+            Gets the instance.
+            </summary>
+            <value>The instance.</value>
+        </member>
+        <member name="M:DataTablePlus.Factories.MetadataServiceFactory.#ctor">
+            <summary>
+            Prevents a default instance of the <see cref="T:DataTablePlus.Factories.MetadataServiceFactory"/> class from being created.
+            </summary>
+        </member>
+        <member name="M:DataTablePlus.Factories.MetadataServiceFactory.GetMetadataService(System.Nullable{DataTablePlus.DataAccess.Enums.DbProvider},System.Data.Entity.DbContext,System.String)">
+            <summary>
+            Gets the metadata service.
+            </summary>
+            <param name="dbProvider">The database provider.</param>
+            <param name="dbContext">The database context.</param>
+            <param name="connectionString">The connection string.</param>
+            <returns>IMetadataService.</returns>
+        </member>
+        <member name="T:DataTablePlus.Factories.SqlServiceFactory">
+            <summary>
+            Class SqlServiceFactory.
+            </summary>
+        </member>
+        <member name="F:DataTablePlus.Factories.SqlServiceFactory.Factory">
+            <summary>
+            The factory
+            </summary>
+        </member>
+        <member name="P:DataTablePlus.Factories.SqlServiceFactory.Instance">
+            <summary>
+            Gets the instance.
+            </summary>
+            <value>The instance.</value>
+        </member>
+        <member name="M:DataTablePlus.Factories.SqlServiceFactory.#ctor">
+            <summary>
+            Prevents a default instance of the <see cref="T:DataTablePlus.Factories.SqlServiceFactory"/> class from being created.
+            </summary>
+        </member>
+        <member name="M:DataTablePlus.Factories.SqlServiceFactory.GetSqlService(System.Nullable{DataTablePlus.DataAccess.Enums.DbProvider},System.Data.Entity.DbContext,System.String)">
+            <summary>
+            Gets the SQL service.
+            </summary>
+            <param name="dbProvider">The database provider.</param>
+            <param name="dbContext">The database context.</param>
+            <param name="connectionString">The connection string.</param>
+            <returns>ISqlService.</returns>
+        </member>
+        <member name="T:DataTablePlus.Mappings.ColumnMapping">
+            <summary>
+            Class ColumnMapping.
+            Implements the <see cref="T:DataTablePlus.Mappings.IColumnMapping" />
+            </summary>
+            <seealso cref="T:DataTablePlus.Mappings.IColumnMapping" />
+        </member>
+        <member name="F:DataTablePlus.Mappings.ColumnMapping._name">
+            <summary>
+            The name
+            </summary>
+        </member>
+        <member name="F:DataTablePlus.Mappings.ColumnMapping._type">
+            <summary>
+            The type
+            </summary>
+        </member>
+        <member name="F:DataTablePlus.Mappings.ColumnMapping._ordinal">
+            <summary>
+            The ordinal
+            </summary>
+        </member>
+        <member name="F:DataTablePlus.Mappings.ColumnMapping._defaultValue">
+            <summary>
+            The default value
+            </summary>
+        </member>
+        <member name="M:DataTablePlus.Mappings.ColumnMapping.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:DataTablePlus.Mappings.ColumnMapping"/> class.
+            </summary>
+        </member>
+        <member name="P:DataTablePlus.Mappings.ColumnMapping.Name">
+            <inheritdoc />
+        </member>
+        <member name="P:DataTablePlus.Mappings.ColumnMapping.Type">
+            <inheritdoc />
+        </member>
+        <member name="P:DataTablePlus.Mappings.ColumnMapping.Ordinal">
+            <inheritdoc />
+        </member>
+        <member name="P:DataTablePlus.Mappings.ColumnMapping.IsPrimaryKey">
+            <inheritdoc />
+        </member>
+        <member name="P:DataTablePlus.Mappings.ColumnMapping.AllowNull">
+            <inheritdoc />
+        </member>
+        <member name="P:DataTablePlus.Mappings.ColumnMapping.DefaultValue">
+            <inheritdoc />
+        </member>
+        <member name="M:DataTablePlus.Mappings.ColumnMapping.Validate">
+            <inheritdoc />
+        </member>
+        <member name="M:DataTablePlus.Mappings.ColumnMapping.Create">
+            <summary>
+            Creates this instance.
+            </summary>
+            <returns>IColumnMapping.</returns>
+        </member>
+        <member name="M:DataTablePlus.Mappings.ColumnMapping.AddName(System.String)">
+            <inheritdoc />
+        </member>
+        <member name="M:DataTablePlus.Mappings.ColumnMapping.AddType(System.Type)">
+            <inheritdoc />
+        </member>
+        <member name="M:DataTablePlus.Mappings.ColumnMapping.AddOrdinal(System.Int32)">
+            <inheritdoc />
+        </member>
+        <member name="M:DataTablePlus.Mappings.ColumnMapping.PrimaryKey(System.Boolean)">
+            <inheritdoc />
+        </member>
+        <member name="M:DataTablePlus.Mappings.ColumnMapping.AcceptNull(System.Boolean)">
+            <inheritdoc />
+        </member>
+        <member name="M:DataTablePlus.Mappings.ColumnMapping.AddDefaultValue(System.Object)">
+            <inheritdoc />
+        </member>
+        <member name="M:DataTablePlus.Mappings.ColumnMapping.AsDataColumn">
+            <inheritdoc />
+        </member>
+        <member name="M:DataTablePlus.Mappings.ColumnMapping.EnsureDefaultValue">
+            <summary>
+            Ensures the default value.
+            </summary>
+        </member>
+        <member name="M:DataTablePlus.Mappings.ColumnMapping.ValidateName">
+            <summary>
+            Validates the name.
+            </summary>
+        </member>
+        <member name="M:DataTablePlus.Mappings.ColumnMapping.ValidateName(System.String)">
+            <summary>
+            Validates the name.
+            </summary>
+            <param name="name">The name.</param>
+            <exception cref="T:System.ArgumentException">name</exception>
+        </member>
+        <member name="M:DataTablePlus.Mappings.ColumnMapping.ValidateType">
+            <summary>
+            Validates the type.
+            </summary>
+        </member>
+        <member name="M:DataTablePlus.Mappings.ColumnMapping.ValidateType(System.Type)">
+            <summary>
+            Validates the type.
+            </summary>
+            <param name="type">The type.</param>
+            <exception cref="T:System.ArgumentException">type</exception>
+        </member>
+        <member name="M:DataTablePlus.Mappings.ColumnMapping.ValidateOrdinal">
+            <summary>
+            Validates the ordinal.
+            </summary>
+        </member>
+        <member name="M:DataTablePlus.Mappings.ColumnMapping.ValidateOrdinal(System.Int32)">
+            <summary>
+            Validates the ordinal.
+            </summary>
+            <param name="ordinal">The ordinal.</param>
+            <exception cref="T:System.ArgumentException">ordinal</exception>
+        </member>
+        <member name="M:DataTablePlus.Mappings.ColumnMapping.ValidateAllowNull">
+            <summary>
+            Validates the allow null flag and the default value.
+            </summary>
+            <exception cref="T:System.ArgumentException">Null value is not allowed.</exception>
+        </member>
+        <member name="M:DataTablePlus.Mappings.ColumnMapping.ValidateDataType">
+            <summary>
+            Validates the type of the data.
+            </summary>
+        </member>
+        <member name="M:DataTablePlus.Mappings.ColumnMapping.ValidateDataType(System.Object)">
+            <summary>
+            Validates the type of the data.
+            </summary>
+            <param name="value">The value.</param>
+            <exception cref="T:System.ArgumentException">Data types do not match.</exception>
+        </member>
+        <member name="T:DataTablePlus.Mappings.IColumnMapping">
+            <summary>
+            Interface IColumnMapping
+            </summary>
+        </member>
+        <member name="P:DataTablePlus.Mappings.IColumnMapping.Name">
+            <summary>
+            Gets or sets the name.
+            </summary>
+            <value>The name.</value>
+        </member>
+        <member name="P:DataTablePlus.Mappings.IColumnMapping.Type">
+            <summary>
+            Gets or sets the type.
+            </summary>
+            <value>The type.</value>
+        </member>
+        <member name="P:DataTablePlus.Mappings.IColumnMapping.Ordinal">
+            <summary>
+            Gets or sets the ordinal.
+            </summary>
+            <value>The ordinal.</value>
+        </member>
+        <member name="P:DataTablePlus.Mappings.IColumnMapping.IsPrimaryKey">
+            <summary>
+            Gets or sets a value indicating whether it's primary key.
+            </summary>
+            <value><c>true</c> if it's primary key; otherwise, <c>false</c>.</value>
+        </member>
+        <member name="P:DataTablePlus.Mappings.IColumnMapping.AllowNull">
+            <summary>
+            Gets or sets a value indicating whether it allows null.
+            </summary>
+            <value><c>true</c> if it allows null; otherwise, <c>false</c>.</value>
+        </member>
+        <member name="P:DataTablePlus.Mappings.IColumnMapping.DefaultValue">
+            <summary>
+            Gets or sets the default value.
+            </summary>
+            <value>The default value.</value>
+        </member>
+        <member name="M:DataTablePlus.Mappings.IColumnMapping.Validate">
+            <summary>
+            Validates this instance.
+            </summary>
+        </member>
+        <member name="M:DataTablePlus.Mappings.IColumnMapping.AddName(System.String)">
+            <summary>
+            Adds the name.
+            </summary>
+            <param name="name">The name.</param>
+            <returns>IColumnMapping.</returns>
+        </member>
+        <member name="M:DataTablePlus.Mappings.IColumnMapping.AddType(System.Type)">
+            <summary>
+            Adds the type.
+            </summary>
+            <param name="type">The type.</param>
+            <returns>IColumnMapping.</returns>
+        </member>
+        <member name="M:DataTablePlus.Mappings.IColumnMapping.AddOrdinal(System.Int32)">
+            <summary>
+            Adds the ordinal.
+            </summary>
+            <param name="ordinal">The ordinal.</param>
+            <returns>IColumnMapping.</returns>
+        </member>
+        <member name="M:DataTablePlus.Mappings.IColumnMapping.PrimaryKey(System.Boolean)">
+            <summary>
+            Sets the flag indicating whether it's the primary key.
+            </summary>
+            <param name="primaryKey">If set to <c>true</c> it's primary key.</param>
+            <returns>IColumnMapping.</returns>
+        </member>
+        <member name="M:DataTablePlus.Mappings.IColumnMapping.AcceptNull(System.Boolean)">
+            <summary>
+            Sets the flag indicating whether it accepts null.
+            </summary>
+            <param name="acceptNull">If set to <c>true</c> it accepts null.</param>
+            <returns>IColumnMapping.</returns>
+        </member>
+        <member name="M:DataTablePlus.Mappings.IColumnMapping.AddDefaultValue(System.Object)">
+            <summary>
+            Adds the default value.
+            </summary>
+            <param name="defaultValue">The default value.</param>
+            <returns>IColumnMapping.</returns>
+        </member>
+        <member name="M:DataTablePlus.Mappings.IColumnMapping.AsDataColumn">
+            <summary>
+            Converts the instance to DataColumn type.
+            </summary>
+            <returns>DataColumn.</returns>
+        </member>
+        <member name="T:DataTablePlus.Mappings.ITableMapping">
+            <summary>
+            Interface ITableMapping
+            </summary>
+        </member>
+        <member name="P:DataTablePlus.Mappings.ITableMapping.Schema">
+            <summary>
+            Gets or sets the schema.
+            </summary>
+            <value>The schema.</value>
+        </member>
+        <member name="P:DataTablePlus.Mappings.ITableMapping.TableName">
+            <summary>
+            Gets or sets the name of the table.
+            </summary>
+            <value>The name of the table.</value>
+        </member>
+        <member name="P:DataTablePlus.Mappings.ITableMapping.PrimaryKeyNames">
+            <summary>
+            Gets the primary key names.
+            </summary>
+            <value>The primary key names.</value>
+        </member>
+        <member name="P:DataTablePlus.Mappings.ITableMapping.ColumnMappings">
+            <summary>
+            Gets the column mappings.
+            </summary>
+            <value>The column mappings.</value>
+        </member>
+        <member name="M:DataTablePlus.Mappings.ITableMapping.AddSchema(System.String)">
+            <summary>
+            Adds the schema.
+            </summary>
+            <param name="schema">The schema.</param>
+            <returns>ITableMapping.</returns>
+        </member>
+        <member name="M:DataTablePlus.Mappings.ITableMapping.AddTableName(System.String)">
+            <summary>
+            Adds the name of the table.
+            </summary>
+            <param name="tableName">Name of the table.</param>
+            <returns>ITableMapping.</returns>
+        </member>
+        <member name="M:DataTablePlus.Mappings.ITableMapping.AddColumnMapping(System.String,System.Type,System.Nullable{System.Int32},System.Nullable{System.Boolean},System.Nullable{System.Boolean},System.Object)">
+            <summary>
+            Adds the column mapping.
+            </summary>
+            <param name="columnName">Name of the column.</param>
+            <param name="columnType">Type of the column.</param>
+            <param name="ordinal">The ordinal.</param>
+            <param name="isPrimaryKey">If set to <c>true</c> it's primary key.</param>
+            <param name="allowNull">If set to <c>true</c> it allows null.</param>
+            <param name="defaultValue">The default value.</param>
+            <returns>ITableMapping.</returns>
+        </member>
+        <member name="M:DataTablePlus.Mappings.ITableMapping.AddColumnMapping(DataTablePlus.Mappings.IColumnMapping)">
+            <summary>
+            Adds the column mapping.
+            </summary>
+            <param name="columnMapping">The column mapping.</param>
+            <returns>ITableMapping.</returns>
+        </member>
+        <member name="M:DataTablePlus.Mappings.ITableMapping.Validate">
+            <summary>
+            Validates this instance.
+            </summary>
+        </member>
+        <member name="T:DataTablePlus.Mappings.TableMapping">
+            <summary>
+            Class TableMapping.
+            Implements the <see cref="T:DataTablePlus.Mappings.ITableMapping" />
+            </summary>
+            <seealso cref="T:DataTablePlus.Mappings.ITableMapping" />
+        </member>
+        <member name="F:DataTablePlus.Mappings.TableMapping._schema">
+            <summary>
+            The schema
+            </summary>
+        </member>
+        <member name="F:DataTablePlus.Mappings.TableMapping._tableName">
+            <summary>
+            The name of the table
+            </summary>
+        </member>
+        <member name="F:DataTablePlus.Mappings.TableMapping._columnMappings">
+            <summary>
+            The column mappings
+            </summary>
+        </member>
+        <member name="M:DataTablePlus.Mappings.TableMapping.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:DataTablePlus.Mappings.TableMapping"/> class.
+            </summary>
+        </member>
+        <member name="P:DataTablePlus.Mappings.TableMapping.Schema">
+            <inheritdoc />
+        </member>
+        <member name="P:DataTablePlus.Mappings.TableMapping.TableName">
+            <inheritdoc />
+        </member>
+        <member name="P:DataTablePlus.Mappings.TableMapping.PrimaryKeyNames">
+            <inheritdoc />
+        </member>
+        <member name="P:DataTablePlus.Mappings.TableMapping.ColumnMappings">
+            <inheritdoc />
+        </member>
+        <member name="M:DataTablePlus.Mappings.TableMapping.Validate">
+            <inheritdoc />
+            <exception cref="T:System.ArgumentException">_columnMappings</exception>
+        </member>
+        <member name="M:DataTablePlus.Mappings.TableMapping.Create">
+            <summary>
+            Creates this instance.
+            </summary>
+            <returns>ITableMapping.</returns>
+        </member>
+        <member name="M:DataTablePlus.Mappings.TableMapping.AddSchema(System.String)">
+            <inheritdoc />
+        </member>
+        <member name="M:DataTablePlus.Mappings.TableMapping.AddTableName(System.String)">
+            <inheritdoc />
+        </member>
+        <member name="M:DataTablePlus.Mappings.TableMapping.AddColumnMapping(System.String,System.Type,System.Nullable{System.Int32},System.Nullable{System.Boolean},System.Nullable{System.Boolean},System.Object)">
+            <inheritdoc />
+        </member>
+        <member name="M:DataTablePlus.Mappings.TableMapping.AddColumnMapping(DataTablePlus.Mappings.IColumnMapping)">
+            <inheritdoc />
+            <exception cref="T:System.ArgumentNullException">columnMapping</exception>
+        </member>
+        <member name="M:DataTablePlus.Mappings.TableMapping.ValidateTableName">
+            <summary>
+            Validates the name of the table.
+            </summary>
+        </member>
+        <member name="M:DataTablePlus.Mappings.TableMapping.ValidateTableName(System.String)">
+            <summary>
+            Validates the name of the table.
+            </summary>
+            <param name="tableName">Name of the table.</param>
+            <exception cref="T:System.ArgumentException">tableName</exception>
+        </member>
+    </members>
+</doc>
